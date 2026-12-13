@@ -1,0 +1,20 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+
+User-Agent: Googlebot
+User-Agent: Bingbot
+User-Agent: OAI-SearchBot
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
+User-Agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+
+User-Agent: GPTBot
+User-Agent: ClaudeBot
+Disallow: /
+
+Sitemap: https://starter.growthclarityco.com/sitemap.xml
