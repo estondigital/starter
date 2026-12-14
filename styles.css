@@ -42,3 +42,24 @@
 }
 .header .brand img,.footer .brand img{background:#082f30}
 body:has(.ocean) .header .brand img{border-radius:0;background:#082f30}
+
+/* Starter mark palette */
+:root{--teal:#082f30;--mint:#15f4a4;--sky:#28b6ff;--link-blue:#006594}
+body,body:has(.ocean){--forest:var(--teal);--green:#006451;--blue:var(--link-blue);--lime:var(--mint)}
+::selection{background:var(--mint);color:var(--teal)}
+.header .button,body:has(.ocean) .header .button,.goal .photo-action,.market-photo .photo-action,.cta-panel .button,.brief button.button{background:var(--mint);color:var(--teal);border-color:transparent}
+.header .button:hover,body:has(.ocean) .header .button:hover,.launch-actions .button:hover,.market-photo .photo-action:hover,.goal:hover .photo-action,.cta-panel .button:hover,.brief button.button:hover{background:var(--sky);color:var(--teal)}
+.ocean{background:linear-gradient(#091b29,#0c383d 48%,#376064 73%,#fff)}
+.ocean+.goals mark:after{border-color:var(--sky)}
+.launch .dot,.handset.rear>b{background:var(--sky)}
+.goal svg{background:var(--teal);border-color:#ffffff50}
+.goal:nth-child(2) svg{color:var(--sky)}
+.goal:nth-child(2) .photo-copy:before{background:linear-gradient(transparent,#052538dc 120px,#003c55fa)}
+.market-photo>div:before,.market-top .market-photo>div:before{background:linear-gradient(transparent,#061b2bd6 150px,#042729f7)}
+.evidence,.brief #context{background:linear-gradient(120deg,#f2fbff,#c9eeff);color:var(--teal)}
+.market-grid article:nth-child(2n) .evidence{background:linear-gradient(120deg,#f1fcfa,#bffbe6)}
+.brief aside,.footer,.cta-panel,.goals+.tint{background:linear-gradient(130deg,var(--teal),#051f2b)}
+.brief summary,.navlinks a:not(.button):hover,.text-link:hover{color:var(--link-blue)}
+.brief aside a:hover,.footer a:hover,.cta-panel .text-link:hover{color:var(--mint)}
+.brief :is(input,select,textarea){accent-color:var(--teal)}
+:focus-visible{outline:3px solid var(--link-blue);outline-offset:3px}
