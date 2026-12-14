@@ -11,23 +11,51 @@ document.addEventListener('keydown',e=>{
 });
 const form=document.querySelector('#review');
 if(form){
-  const params=new URLSearchParams(location.search);
-  for(const key of ['service','industry','package','interest']){
-    const value=params.get(key);
-    if(value&&/^[a-zA-Z0-9 &+/-]{1,60}$/.test(value)){
-      form.elements.context.value=value.replaceAll('-',' ');
-      break;
-    }
-  }
-  form.addEventListener('submit',event=>{
-    event.preventDefault();
-    const data=new FormData(form);
-    const body=['Please review my website and enquiry process.','Business or website: '+data.get('business'),'Market or service: '+data.get('context'),'What I want to improve: '+data.get('goal')].join('\n');
-    const result=document.querySelector('#draft');
-    result.hidden=false;
-    result.querySelector('textarea').value=body;
-    result.focus();
-    location.href='mailto:starter@growthclarityco.com?subject=Free%20website%20review&body='+encodeURIComponent(body);
-  });
-  form.querySelector('button').disabled=false;
+ const fields=form.elements;
+ const params=new URLSearchParams(location.search);
+ const context=['package','service','interest'].map(k=>{
+   const value=params.get(k);
+   return value&&/^[\p{L}\d &+/-]{1,70}$/u.test(value)?k+' — '+value.replaceAll('-',' '):'';
+ }).filter(Boolean).join(', ');
+ if(context){
+   const box=document.querySelector('#context');
+   box.hidden=false;box.textContent='Selected '+context;
+ }
+ const result=document.querySelector('#draft');
+ const selector=fields.industry;
+ function changeSector(){
+   const [heading,label,needs,example]=JSON.parse(selector.selectedOptions[0].dataset.info);
+   document.querySelector('.brief h1').textContent=heading;
+   fields.market.parentNode.firstChild.nodeValue=label;
+   fields.need.replaceChildren(new Option('Choose one',''),...needs.split('|').map(n=>new Option(n,n)),new Option('Other / help me decide','Other / help me decide'));
+   fields.goal.placeholder=example;
+ }
+ selector.addEventListener('change',changeSector);
+ const requested=params.get('industry');
+ if([...selector.options].some(o=>o.value===requested))selector.value=requested;
+ changeSector();
+ for(const el of form.querySelectorAll('input[required],textarea[required]')){
+   el.addEventListener('input',()=>el.setCustomValidity(''));
+ }
+ form.addEventListener('submit',event=>{
+   event.preventDefault();
+   for(const el of form.querySelectorAll('input[required],textarea[required]')){
+     if(!el.value.trim()){el.setCustomValidity('Please enter a value.');el.reportValidity();return;}
+   }
+   const sector=selector.selectedOptions[0].text;
+   const subject=sector+' enquiry - '+fields.business.value.trim();
+   const body=['Industry: '+sector,context,...['business','person','email','market','need','goal','website','role','timing'].map(k=>{
+     const el=fields[k];
+     return el.value.trim()?el.parentNode.firstChild.textContent+': '+el.value.trim():'';
+   })].filter(Boolean).join('\n');
+   result.querySelector('textarea').value=body;
+   document.querySelector('#mail').href='mailto:starter@growthclarityco.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+   const chat=document.querySelector('#chat');
+   chat.href=chat.dataset.url+'?text='+encodeURIComponent(body);
+   form.hidden=true;result.hidden=false;result.focus();
+ });
+ document.querySelector('#edit').addEventListener('click',()=>{
+   result.hidden=true;form.hidden=false;fields.business.focus();
+ });
+ form.querySelector('button').disabled=false;
 }
