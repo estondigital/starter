@@ -41,3 +41,4 @@
 .banner-secondary{display:block;margin-left:0}
 }
 .header .brand img,.footer .brand img{background:#082f30}
+body:has(.ocean) .header .brand img{border-radius:0;background:#082f30}
