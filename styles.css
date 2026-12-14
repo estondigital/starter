@@ -63,3 +63,19 @@ body,body:has(.ocean){--forest:var(--teal);--green:#006451;--blue:var(--link-blu
 .brief aside a:hover,.footer a:hover,.cta-panel .text-link:hover{color:var(--mint)}
 .brief :is(input,select,textarea){accent-color:var(--teal)}
 :focus-visible{outline:3px solid var(--link-blue);outline-offset:3px}
+/* Inner page banners */
+.market-top .market-photo{background:#042729}
+.market-top .market-photo>div:before{content:none}
+.market-top .market-photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#042729f5,#041c2b88 45%,#041c2b16 72%,transparent),radial-gradient(ellipse 64% 71% at 12% 54%,#041522d1 16%,#04152292 54%,transparent 90%)}
+.market-top .market-photo img{object-position:50% 19%}
+.market-top .market-photo img:is([src*="strategy"],[src*="owner"],[src*="lead-growth"],[src*="digital-launch"]){object-position:50% 3%}
+.market-top .market-photo img[src*="partners"]{object-position:50% 32%}
+.market-top .market-photo img[src*="care"]{object-position:50% 28%}
+.market-top .market-photo img:is([src*="sketch"],[src*="stay"]){object-position:50% 60%}
+.market-top .market-photo :is(small,h1,p){text-shadow:0 1px 6px #00122085}
+@media(max-width:760px){
+.market-top .market-photo>div{margin-top:clamp(132px,36vw,180px)}
+.market-top .market-photo img{height:72%!important;mask-image:linear-gradient(black 58%,transparent)}
+.market-top .market-photo img[src*="owner"]{object-position:82% top}
+.market-top .market-photo:before{background:linear-gradient(to top,#042729 12%,#041c2bc9 45%,#041c2b99 calc(100% - 135px),transparent calc(100% - 56px))}
+}
