@@ -16,3 +16,28 @@
 .brief #edit{background:none;border:0;cursor:pointer}
 .brief #context{background:#edf3ff;color:#133477;padding:10px;border-radius:10px}
 @media(max-width:800px){.brief,.brief .pair{grid-template-columns:1fr;gap:0}.brief aside{margin-bottom:18px}.brief .form-card{padding:20px}.brief .lead{font-size:16px}}
+.header .nav,.footer .brand{min-height:0}
+.header .nav{padding-block:10px;min-height:66px}
+.header .brand,.footer .brand{font-size:15px;line-height:.94;gap:8px}
+.header .brand img,.footer .brand img{border-radius:0;background:none;width:42px;height:42px}
+.market-top .market-photo{min-height:clamp(320px,28vw,410px)}
+.market-top .market-photo>div{margin-top:76px;padding:0 clamp(24px,3.6vw,52px) clamp(26px,3vw,44px)}
+.market-top .market-photo>div:before{background:linear-gradient(transparent,#041434bc 150px,#061637f2)}
+.market-top .market-photo h1{font-size:clamp(32px,3.65vw,56px);max-width:26ch}
+.market-top .market-photo p{margin-top:12px;font-size:clamp(16px,1.3vw,19px)}
+.market-top .photo-action{margin-top:18px}
+.market-top img{position:absolute;inset:0;width:100%;height:100%}
+.banner-secondary{display:inline-block;color:white;margin:16px 0 0 20px;font-weight:600}
+.banner-secondary:hover{text-decoration:underline}
+.compact-banner+.goals{padding-top:38px}
+.contact-intro+.brief{padding-top:30px}
+#checks,#examples,#review{scroll-margin-top:96px}
+@media(max-width:650px){
+.header .brand img,.footer .brand img{width:36px;height:36px}
+.header .brand,.footer .brand{font-size:13px}
+.header .nav{padding-block:7px;min-height:58px}
+.market-top .market-photo{border-radius:22px}
+.market-top .market-photo>div{margin-top:68px;padding:0 20px 24px}
+.banner-secondary{display:block;margin-left:0}
+}
+.header .brand img,.footer .brand img{background:#082f30}

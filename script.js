@@ -25,7 +25,7 @@ if(form){
  const selector=fields.industry;
  function changeSector(){
    const [heading,label,needs,example]=JSON.parse(selector.selectedOptions[0].dataset.info);
-   document.querySelector('.brief h1').textContent=heading;
+   document.querySelector('.contact-intro h1').textContent=heading;
    fields.market.parentNode.firstChild.nodeValue=label;
    fields.need.replaceChildren(new Option('Choose one',''),...needs.split('|').map(n=>new Option(n,n)),new Option('Other / help me decide','Other / help me decide'));
    fields.goal.placeholder=example;
