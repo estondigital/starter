@@ -161,7 +161,7 @@
  const body=['Hello Starter Growth Lab,','Business — '+firm+' ('+biz.selectedOptions[0].textContent+')','Problem — '+problem[0],notes?'Details — '+notes:'','Suggested service — '+current[1]+' ('+el('rate').textContent+')',source?'Article — '+source:'','Please check whether this is the right service and suggest the next step.'].filter(Boolean).join('\n')
  const email=e.submitter?.id==='email-action'
  const href=email?'mailto:starter@growthclarityco.com?subject='+encodeURIComponent('Service enquiry – '+current[1])+'&body='+encodeURIComponent(body):'https://wa.me/919895391057?text='+encodeURIComponent(body)
- if(email)location.href=href
+ window.sglEvent?.(email?'finder_email_click':'finder_whatsapp_click');if(email)location.href=href
  else window.open(href,'_blank','noopener,noreferrer')
  }
  window.addEventListener('pageshow',update);update()
