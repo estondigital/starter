@@ -25,7 +25,7 @@
   function track(name){
     if(accepted)gtag('event',name,{...context});
   }
-  const allowed=new Set(['plan_email_request','plan_email_accepted','plan_email_error','plan_rate_limit','plan_verification_error','plan_validation_error','plan_ai_ready','plan_standard_ready','finder_email_click','finder_whatsapp_click']);
+  const allowed=new Set(['enquiry_start','enquiry_submit','enquiry_error','enquiry_verification_error','generate_lead','plan_email_request','plan_email_accepted','plan_email_error','plan_rate_limit','plan_verification_error','plan_validation_error','plan_ai_ready','plan_standard_ready','finder_email_click','finder_whatsapp_click']);
   window.sglEvent=name=>{if(allowed.has(name))track(name)};
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');
